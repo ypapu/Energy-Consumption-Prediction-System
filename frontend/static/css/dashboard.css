@@ -49,3 +49,32 @@ tbody tr:hover td { background: #fafcff; }
 .history-panel { margin-top: 3px; }
 .history-table th, .history-table td { padding-right: 15px; padding-left: 15px; }
 
+.metric-card, .panel, .model-summary { border-color: var(--line); border-radius: 5px 16px 5px 16px; background: #fffefa; box-shadow: 0 4px 14px #3a463008; }
+.metric-card { padding: 19px 18px 16px; }
+.metric-current { border-top: 3px solid var(--blue); }
+.metric-label { color: #777d70; }
+.metric-icon { border-radius: 5px 10px 5px 10px; }
+.metric-value > span:first-child { color: #2c3b30; font-family: Georgia, "Times New Roman", serif; font-size: clamp(25px, 2.4vw, 32px); font-weight: 500; letter-spacing: -.5px; }
+.metric-unit, .metric-foot { color: #888879; }
+.estimate-strip { border-color: #e4e1d6; border-radius: 5px 12px 5px 12px; background: #eeece3; }
+.estimate-strip div strong { color: #435747; }
+.estimate-strip div span, .estimate-strip p { color: #777d70; }
+.estimate-divider { background: #d7d4c8; }
+.panel-heading h2 { color: #304033; font-family: Georgia, "Times New Roman", serif; font-size: 16px; font-weight: 500; }
+.panel-heading p { color: #838477; line-height: 1.6; }
+.chart-unit { border-radius: 4px; background: #eeece3; color: #727668; }
+.text-link { color: #4f7658; }
+.text-link:hover { color: #354f3b; }
+th { border-bottom-color: #e8e5da; color: #828274; }
+td { border-bottom-color: #efede5; color: #667064; }
+tbody tr:hover td { background: #f8f7f0; }
+.power-cell { color: #35483a; }
+.table-empty { color: #858578; }
+.model-stat { border-left-color: #e8e5da; }
+.model-stat > span { color: #838477; }
+.model-stat strong { color: #334438; font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+.model-summary-copy h2 { color: #334438; font-family: Georgia, "Times New Roman", serif; font-size: 16px; font-weight: 500; }
+.model-summary-copy p, .model-stat small { color: #838477; }
+.unit-explainer { border-color: #dce4d6; border-radius: 5px 14px 5px 14px; background: #eef1e8; color: #6e7c69; }
+.unit-explainer strong { color: #46634a; }
+

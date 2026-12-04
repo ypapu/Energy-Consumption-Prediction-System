@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f8fc">
+  <meta name="theme-color" content="#f3f0e7">
   <title>{% block title %}Wattwise Energy{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
@@ -14,7 +14,7 @@
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="{{ url_for('dashboard') }}">
         <span class="brand-mark" aria-hidden="true">W</span>
-        <span>Wattwise<span class="brand-subtitle">ENERGY MONITOR</span></span>
+        <span>Wattwise<span class="brand-subtitle">HOME ENERGY, MADE CLEAR</span></span>
       </a>
       <p class="nav-caption">WORKSPACE</p>
       <nav class="side-nav" aria-label="Main navigation">
@@ -53,7 +53,7 @@
         <div id="app-error" class="app-error" role="alert" hidden></div>
         {% block content %}{% endblock %}
       </main>
-      <footer class="page-footer">Wattwise Energy <span>·</span> Local sample data · Simulated monitoring</footer>
+      <footer class="page-footer">Wattwise Energy <span>·</span> A small project for understanding home energy <span>·</span> Sample data, thoughtfully explored</footer>
     </div>
   </div>
   <div class="sidebar-scrim" id="sidebar-scrim" hidden></div>

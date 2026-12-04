@@ -1,7 +1,7 @@
 (function () {
-  const palette = ["#347be0", "#27a77a", "#8d6bd3"];
-  const gridColor = "#eaf0f5";
-  const textColor = "#8b99a9";
+  const palette = ["#52775d", "#d27b55", "#a58b56"];
+  const gridColor = "#e8e4d9";
+  const textColor = "#827f72";
 
   function draw(canvasId, series, options) {
     const canvas = document.getElementById(canvasId);

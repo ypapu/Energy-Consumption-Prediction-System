@@ -68,3 +68,15 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+@media (max-width: 820px) {
+  .sidebar { background: #f8f6ef; }
+  .sidebar-scrim.visible { background: #28372d75; }
+  .menu-toggle { border-color: #dedace; border-radius: 5px; background: #fbfaf5; }
+  .menu-toggle span { background: #536454; }
+}
+
+@media (max-width: 560px) {
+  .panel, .metric-card, .model-summary { border-radius: 5px 13px 5px 13px; }
+  .live-pill { border-radius: 4px; }
+}
