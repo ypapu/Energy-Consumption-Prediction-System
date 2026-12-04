@@ -1,0 +1,51 @@
+.metrics-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 17px; }
+.metric-card { min-width: 0; padding: 17px 18px 15px; border: 1px solid var(--line); border-radius: 11px; background: #fff; box-shadow: 0 3px 8px #344c6805; }
+.metric-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.metric-label { color: #718198; font-size: 11px; font-weight: 600; }
+.metric-icon { display: grid; width: 31px; height: 31px; place-items: center; border-radius: 9px; font-size: 17px; }
+.metric-value { display: flex; align-items: baseline; gap: 7px; margin-top: 12px; }
+.metric-value > span:first-child { overflow: hidden; color: #1d314a; font-size: clamp(23px, 2.4vw, 30px); font-weight: 740; letter-spacing: -1px; text-overflow: ellipsis; white-space: nowrap; }
+.metric-unit { color: #91a0b0; font-size: 10px; font-weight: 600; }
+.metric-foot { min-height: 16px; display: flex; align-items: center; gap: 7px; margin-top: 9px; color: #91a0b0; font-size: 10px; }
+.status-dot { width: 6px; height: 6px; }
+.estimate-strip { display: flex; align-items: center; gap: 16px; margin: -1px 0 17px; padding: 11px 15px; border: 1px solid #e8edf4; border-radius: 9px; background: #fbfcfe; }
+.estimate-strip div { display: grid; gap: 4px; }
+.estimate-strip div span, .estimate-strip p { color: #8998aa; font-size: 9px; }
+.estimate-strip div strong { color: #3a526d; font-size: 12px; }
+.estimate-strip p { margin: 0 0 0 auto; }
+.estimate-divider { width: 1px; height: 29px; background: #e5ebf1; }
+.dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, .9fr); gap: 15px; margin-bottom: 16px; }
+.panel { min-width: 0; margin-bottom: 16px; padding: 19px 20px 17px; border: 1px solid var(--line); border-radius: 11px; background: #fff; box-shadow: 0 3px 8px #344c6805; }
+.dashboard-grid .panel { margin-bottom: 0; }
+.panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 17px; }
+.panel-heading h2 { margin: 0; color: #263a53; font-size: 14px; font-weight: 700; }
+.panel-heading p { margin: 5px 0 0; color: #8998aa; font-size: 10px; line-height: 1.5; }
+.chart-unit { padding: 5px 8px; border-radius: 6px; background: #f3f6fa; color: #7d8ca0; font-size: 9px; font-weight: 700; white-space: nowrap; }
+.chart-wrap { position: relative; width: 100%; height: 250px; }
+.chart-wrap canvas { display: block; width: 100%; height: 100%; }
+.chart-tall { height: 300px; }
+.readings-panel { padding-bottom: 5px; }
+.text-link { color: #347be0; font-size: 10px; font-weight: 650; white-space: nowrap; }
+.text-link:hover { color: #1d5fc4; }
+.table-scroll { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th { padding: 10px 12px; border-bottom: 1px solid #edf1f5; color: #91a0b0; font-size: 9px; font-weight: 700; letter-spacing: .35px; text-transform: uppercase; white-space: nowrap; }
+td { padding: 11px 12px; border-bottom: 1px solid #f0f3f7; color: #5e7086; font-size: 10px; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: #fafcff; }
+.table-empty { padding: 22px 12px; color: #91a0b0; text-align: center; }
+.power-cell { color: #28415e; font-weight: 700; }
+.model-summary { display: grid; grid-template-columns: 1.4fr 1fr 1fr .75fr; align-items: center; gap: 15px; margin-bottom: 17px; padding: 17px 19px; border: 1px solid var(--line); border-radius: 11px; background: #fff; }
+.model-summary-copy { display: flex; align-items: center; gap: 12px; }
+.model-summary-copy h2 { margin: 0; font-size: 13px; }
+.model-summary-copy p { margin: 5px 0 0; color: #8998aa; font-size: 10px; line-height: 1.5; }
+.model-stat { display: grid; gap: 6px; padding-left: 15px; border-left: 1px solid #edf1f5; }
+.model-stat > span { color: #8998aa; font-size: 9px; }
+.model-stat strong { color: #283c54; font-size: 17px; }
+.model-stat small { color: #8a99aa; font-size: 9px; font-weight: 550; }
+.analytics-panel { margin-bottom: 15px; }
+.unit-explainer { padding: 13px 15px; border: 1px solid #dcebe3; border-radius: 9px; background: #f5faf7; color: #6f887d; font-size: 11px; line-height: 1.7; }
+.unit-explainer strong { color: #3b6654; }
+.history-panel { margin-top: 3px; }
+.history-table th, .history-table td { padding-right: 15px; padding-left: 15px; }
+

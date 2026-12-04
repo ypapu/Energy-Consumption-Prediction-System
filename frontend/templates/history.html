@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% set active_page = "history" %}
+{% set section_label = "Reading history" %}
+{% block title %}Reading History | Wattwise Energy{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <div class="eyebrow"><span class="eyebrow-dot"></span> SAMPLE READINGS</div>
+    <h1>Reading history</h1>
+    <p>Browse timestamped readings from the local demo CSV. The newest sample appears first.</p>
+  </div>
+  <span class="simulation-label"><span class="live-dot"></span> Simulated dataset</span>
+</section>
+<section class="panel history-panel">
+  <div class="panel-heading"><div><h2>Historical energy readings</h2><p>Power and energy values are shown in kW and kWh, respectively.</p></div><span class="chart-unit" id="history-count">Loading…</span></div>
+  <div class="table-scroll">
+    <table class="history-table">
+      <thead><tr><th>Date & time</th><th>Active power</th><th>Energy</th><th>Voltage</th><th>Current</th><th>Reactive power</th><th>Meter 1</th><th>Meter 2</th><th>Meter 3</th></tr></thead>
+      <tbody id="history-readings"><tr><td colspan="9" class="table-empty">Loading sample readings…</td></tr></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+{% endblock %}

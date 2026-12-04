@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% set active_page = "home" %}
+{% set section_label = "Welcome" %}
+{% block title %}Wattwise Energy | Sample Monitoring{% endblock %}
+{% block content %}
+<section class="welcome-layout">
+  <div class="welcome-copy">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> LOCAL ENERGY INSIGHTS</div>
+    <h1>Understand your energy, <span>one reading at a time.</span></h1>
+    <p class="welcome-description">Explore a sample home's energy patterns, see a Linear Regression forecast, and review estimated costs in a clear, interactive dashboard.</p>
+    <div class="welcome-actions">
+      <a class="button button-primary" href="{{ url_for('dashboard') }}">Open dashboard <span aria-hidden="true">→</span></a>
+      <a class="button button-light" href="{{ url_for('analytics') }}">Explore analytics</a>
+    </div>
+    <div class="welcome-footnote"><span aria-hidden="true">ⓘ</span> Sample data only. This project does not connect to a physical meter.</div>
+  </div>
+  <div class="welcome-art" aria-label="Illustration of home energy insights">
+    <div class="art-glow"></div>
+    <div class="art-sun"></div>
+    <div class="art-house">
+      <div class="house-roof"></div>
+      <div class="house-body">
+        <div class="house-window window-left"></div>
+        <div class="house-window window-right"></div>
+        <div class="house-door"></div>
+      </div>
+    </div>
+    <div class="art-spark spark-one">✦</div><div class="art-spark spark-two">✦</div>
+    <div class="art-stat"><span class="art-stat-icon">↗</span><div><small>Energy insight</small><strong>Smarter by the hour</strong></div></div>
+    <div class="art-leaf leaf-one"></div><div class="art-leaf leaf-two"></div>
+  </div>
+</section>
+<section class="welcome-highlights" aria-label="Project features">
+  <article class="highlight-card"><span class="highlight-icon icon-blue">⌁</span><div><h2>Simulated in real time</h2><p>Replay timestamped readings from a local sample dataset.</p></div></article>
+  <article class="highlight-card"><span class="highlight-icon icon-green">↗</span><div><h2>Forecast with context</h2><p>View next-hour predictions and chronological model metrics.</p></div></article>
+  <article class="highlight-card"><span class="highlight-icon icon-orange">▤</span><div><h2>Clear cost estimates</h2><p>Understand kWh use and estimated cost at your chosen rate.</p></div></article>
+</section>
+{% endblock %}

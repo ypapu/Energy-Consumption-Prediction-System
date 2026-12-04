@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% set active_page = "dashboard" %}
+{% set section_label = "Overview" %}
+{% block title %}Overview | Wattwise Energy{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <div class="eyebrow"><span class="eyebrow-dot"></span> ENERGY OVERVIEW</div>
+    <h1>Your energy at a glance</h1>
+    <p>Explore sample readings and estimates from the simulated household dataset.</p>
+  </div>
+  <div class="simulation-label"><span class="live-dot"></span><span>Simulated Real-Time Monitoring</span></div>
+</section>
+
+<section class="metrics-grid" aria-label="Energy summary">
+  <article class="metric-card metric-current">
+    <div class="metric-top"><span class="metric-label">Current power</span><span class="metric-icon icon-blue">ϟ</span></div>
+    <div class="metric-value"><span id="current-power">--</span><span class="metric-unit">kW</span></div>
+    <div class="metric-foot"><span class="status-dot"></span><span id="current-time">Waiting for sample reading</span></div>
+  </article>
+  <article class="metric-card">
+    <div class="metric-top"><span class="metric-label">Today's energy</span><span class="metric-icon icon-green">↗</span></div>
+    <div class="metric-value"><span id="today-energy">--</span><span class="metric-unit">kWh</span></div>
+    <div class="metric-foot">Accumulated in the current simulated day</div>
+  </article>
+  <article class="metric-card">
+    <div class="metric-top"><span class="metric-label">Next-hour forecast</span><span class="metric-icon icon-purple">⌁</span></div>
+    <div class="metric-value"><span id="predicted-power">--</span><span class="metric-unit">kW</span></div>
+    <div class="metric-foot"><span class="status-dot"></span><span id="prediction-status">Awaiting model</span></div>
+    <div class="metric-foot" id="prediction-target">Next-hour estimate</div>
+  </article>
+  <article class="metric-card">
+    <div class="metric-top"><span class="metric-label">Estimated daily cost</span><span class="metric-icon icon-orange">₹</span></div>
+    <div class="metric-value"><span id="daily-cost">--</span><span class="metric-unit">INR</span></div>
+    <div class="metric-foot">Rate: <span id="electricity-rate">--</span> / kWh</div>
+  </article>
+</section>
+
+<section class="estimate-strip" aria-label="Estimated electricity costs">
+  <div><span>Total sample-period cost</span><strong id="total-cost">--</strong></div>
+  <span class="estimate-divider" aria-hidden="true"></span>
+  <div><span>Predicted next-hour cost</span><strong id="predicted-cost">--</strong></div>
+  <p>Estimates use <span id="cost-rate">--</span> per kWh.</p>
+</section>
+
+<section class="dashboard-grid">
+  <article class="panel panel-large">
+    <div class="panel-heading">
+      <div><h2>Hourly energy</h2><p>Estimated energy by hour on the current simulated date</p></div>
+      <span class="chart-unit">kWh</span>
+    </div>
+    <div class="chart-wrap"><canvas id="hourly-chart" aria-label="Hourly energy consumption chart"></canvas></div>
+  </article>
+  <article class="panel">
+    <div class="panel-heading">
+      <div><h2>Daily energy</h2><p>Full sample period</p></div>
+      <span class="chart-unit">kWh</span>
+    </div>
+    <div class="chart-wrap"><canvas id="daily-chart" aria-label="Daily energy consumption chart"></canvas></div>
+  </article>
+</section>
+
+<section class="panel readings-panel">
+  <div class="panel-heading">
+    <div><h2>Recent readings</h2><p>Latest replayed sample values. Power is a rate; energy is accumulated use.</p></div>
+    <a class="text-link" href="{{ url_for('history') }}">Full history <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Timestamp</th><th>Power</th><th>Voltage</th><th>Current</th><th>Energy</th></tr></thead>
+      <tbody id="recent-readings"><tr><td colspan="5" class="table-empty">Loading sample readings…</td></tr></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/prediction.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+{% endblock %}

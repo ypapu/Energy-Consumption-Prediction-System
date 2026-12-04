@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.py[cod]
+data_processed/cleaned_energy_data.csv
+data_processed/prediction_history.csv
+models/energy_model.pkl
+dataset/household_power_consumption.txt

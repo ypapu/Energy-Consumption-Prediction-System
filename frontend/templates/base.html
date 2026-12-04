@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <title>{% block title %}Wattwise Energy{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="{{ url_for('dashboard') }}">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span>Wattwise<span class="brand-subtitle">ENERGY MONITOR</span></span>
+      </a>
+      <p class="nav-caption">WORKSPACE</p>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link {% if active_page == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">
+          <span class="nav-icon" aria-hidden="true">⌂</span> Overview
+        </a>
+        <a class="nav-link {% if active_page == 'analytics' %}active{% endif %}" href="{{ url_for('analytics') }}">
+          <span class="nav-icon" aria-hidden="true">▥</span> Analytics
+        </a>
+        <a class="nav-link {% if active_page == 'history' %}active{% endif %}" href="{{ url_for('history') }}">
+          <span class="nav-icon" aria-hidden="true">◷</span> Reading history
+        </a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="demo-note">
+          <span class="demo-dot" aria-hidden="true"></span>
+          <div><strong>Demo data</strong><small>Simulated readings only</small></div>
+        </div>
+        <a class="sidebar-home" href="{{ url_for('index') }}">About this project <span aria-hidden="true">→</span></a>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="topbar-label">Energy workspace <span aria-hidden="true">/</span> {{ section_label|default('Overview') }}</div>
+        <div class="topbar-right">
+          <span class="live-pill"><span class="live-dot"></span> SIMULATION</span>
+          <span class="avatar" aria-label="Demo user">E</span>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div id="app-error" class="app-error" role="alert" hidden></div>
+        {% block content %}{% endblock %}
+      </main>
+      <footer class="page-footer">Wattwise Energy <span>·</span> Local sample data · Simulated monitoring</footer>
+    </div>
+  </div>
+  <div class="sidebar-scrim" id="sidebar-scrim" hidden></div>
+  <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

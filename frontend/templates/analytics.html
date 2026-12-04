@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% set active_page = "analytics" %}
+{% set section_label = "Analytics" %}
+{% block title %}Analytics | Wattwise Energy{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <div class="eyebrow"><span class="eyebrow-dot"></span> DATA & FORECASTS</div>
+    <h1>Energy analytics</h1>
+    <p>Review historical energy patterns and an honest chronological model evaluation.</p>
+  </div>
+  <span class="simulation-label"><span class="live-dot"></span> Sample data analysis</span>
+</section>
+
+<section class="model-summary" aria-label="Model test metrics">
+  <div class="model-summary-copy"><span class="metric-icon icon-purple">⌁</span><div><h2>Linear Regression</h2><p>Tested on later timestamps, after training on earlier readings.</p></div></div>
+  <div class="model-stat"><span>Mean absolute error</span><strong id="model-mae">-- <small>kW</small></strong></div>
+  <div class="model-stat"><span>Root mean squared error</span><strong id="model-rmse">-- <small>kW</small></strong></div>
+  <div class="model-stat"><span>Test readings</span><strong id="model-test-count">--</strong></div>
+</section>
+
+<section class="panel analytics-panel">
+  <div class="panel-heading"><div><h2>Hourly energy consumption</h2><p>Per-hour estimated energy for the current simulated date</p></div><span class="chart-unit">kWh</span></div>
+  <div class="chart-wrap chart-tall"><canvas id="analytics-hourly-chart" aria-label="Hourly energy consumption chart"></canvas></div>
+</section>
+<section class="panel analytics-panel">
+  <div class="panel-heading"><div><h2>Daily energy consumption</h2><p>Estimated kWh and cost across the sample period</p></div><span class="chart-unit">kWh</span></div>
+  <div class="chart-wrap chart-tall"><canvas id="analytics-daily-chart" aria-label="Daily energy consumption chart"></canvas></div>
+</section>
+<section class="panel analytics-panel">
+  <div class="panel-heading"><div><h2>Actual vs predicted power</h2><p>Chronological held-out readings; these are test predictions, not training fit.</p></div><span class="chart-unit">kW</span></div>
+  <div class="chart-wrap chart-tall"><canvas id="comparison-chart" aria-label="Actual versus predicted power chart"></canvas></div>
+</section>
+<p class="unit-explainer"><strong>Power vs energy:</strong> kW describes the rate of electricity use at a moment; kWh describes the amount used over time. Estimated cost is calculated as kWh × the configured electricity rate.</p>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/prediction.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+{% endblock %}
